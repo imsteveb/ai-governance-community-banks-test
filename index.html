@@ -199,6 +199,34 @@
       color: var(--muted);
       font-size: 0.94rem;
     }
+    .signal-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .signal-card {
+      padding: 22px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .signal-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+    .microcopy {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+    .footer strong {
+      color: var(--text);
+    }
+    @media (max-width: 960px) {
+      .signal-list {
+        grid-template-columns: 1fr;
+      }
     @media (max-width: 960px) {
       .hero-grid,
       .two-col,
@@ -345,21 +373,45 @@
     </div>
   </section>
 
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where this can create leverage</h2>
+        <p class="section-lead">The strongest starting points are usually the ones that improve control, reduce ambiguity, and create a better base for future automation.</p>
+      </div>
+      <div class="signal-list">
+        <div class="signal-card">
+          <h3>Internal knowledge and policy access</h3>
+          <p>Help teams find answers faster and reduce dependence on tribal knowledge scattered across documents and people.</p>
+        </div>
+        <div class="signal-card">
+          <h3>Workflow support for operators</h3>
+          <p>Improve execution quality in service, operations, credit, and back-office work before exposing anything externally.</p>
+        </div>
+        <div class="signal-card">
+          <h3>Better governance before bigger bets</h3>
+          <p>Create a more defensible posture before broader rollouts, vendor expansion, or customer-facing experimentation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="contact">
     <div class="wrap">
       <div class="cta-band">
         <h2>Move from AI interest to AI readiness</h2>
         <p class="section-lead">If your bank wants to adopt AI without creating unnecessary regulatory or operational pain, start with the foundation that actually matters.</p>
         <div class="cta-row">
-          <a class="btn primary" href="mailto:hello@example.com?subject=AI%20Governance%20Strategy%20Session">Book a strategy session</a>
-          <a class="btn secondary" href="#top">Back to top</a>
+          <a class="btn primary" href="https://github.com/imsteveb/ai-governance-community-banks-test" target="_blank" rel="noreferrer">View the working project</a>
+          <a class="btn secondary" href="#checklist">Review the engagement path</a>
         </div>
+        <div class="microcopy">This page is a live working draft created through the OpenClaw website stack and deployed to GitHub Pages.</div>
       </div>
     </div>
   </section>
 
   <div class="wrap footer">
-    Built from the OpenClaw website stack validation workflow, then refined into a reusable landing-page template.
+    <strong>Live project:</strong> GitHub Pages deployment is active and this page is being used as a reusable landing-page template baseline.
   </div>
 </body>
 </html>
