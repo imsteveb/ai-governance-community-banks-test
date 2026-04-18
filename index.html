@@ -5,171 +5,361 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Governance for Community Banks</title>
   <meta name="description" content="Practical, examiner-aware AI governance for community banks." />
+  <meta name="theme-color" content="#0b1020" />
   <style>
     :root {
-      --bg: #0b1020;
-      --panel: #121935;
+      --bg: #09101d;
+      --bg2: #10192d;
+      --panel: rgba(255,255,255,0.05);
+      --panel-strong: rgba(255,255,255,0.08);
       --text: #eef2ff;
-      --muted: #b6c2ff;
-      --accent: #6ea8fe;
-      --accent2: #8ef0c7;
-      --border: rgba(255,255,255,0.1);
-      --max: 1100px;
+      --muted: #b9c5f7;
+      --accent: #7cb2ff;
+      --accent-2: #8bf0c7;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0,0,0,0.28);
+      --max: 1140px;
+      --radius: 20px;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: Inter, Arial, Helvetica, sans-serif;
-      background: linear-gradient(180deg, #0a0f1d 0%, #111933 100%);
+      background: radial-gradient(circle at top, #142241 0%, var(--bg) 42%), linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
       color: var(--text);
       line-height: 1.6;
     }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 24px; }
+    a { color: inherit; }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
     .hero {
-      padding: 72px 24px 48px;
+      padding: 84px 0 48px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 28px;
+      align-items: start;
     }
     .eyebrow {
-      color: var(--accent2);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--accent-2);
       font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
     h1 {
-      font-size: clamp(2.3rem, 6vw, 4.5rem);
-      line-height: 1.05;
-      margin: 12px 0 18px;
-      max-width: 900px;
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      line-height: 1.02;
+      margin: 0 0 18px;
+      letter-spacing: -0.03em;
+      max-width: 820px;
     }
     .subhead {
+      font-size: 1.14rem;
       color: var(--muted);
-      font-size: 1.15rem;
-      max-width: 760px;
-      margin-bottom: 28px;
+      max-width: 720px;
+      margin: 0 0 26px;
     }
     .cta-row {
       display: flex;
-      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 26px;
+      gap: 14px;
+      margin-bottom: 24px;
     }
     .btn {
-      display: inline-block;
-      padding: 14px 20px;
-      border-radius: 12px;
-      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 14px;
       font-weight: 700;
+      text-decoration: none;
       border: 1px solid var(--border);
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
     }
+    .btn:hover { transform: translateY(-1px); }
     .btn.primary {
       background: var(--accent);
-      color: #06101f;
+      color: #08101c;
       border-color: transparent;
     }
     .btn.secondary {
-      color: var(--text);
-      background: rgba(255,255,255,0.03);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      margin: 28px 0 0;
-    }
-    .card {
       background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .point-card,
+    .card,
+    .proof-card,
+    .step-card {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .point-card {
+      padding: 18px;
+    }
+    .point-card strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .hero-aside {
+      padding: 22px;
+    }
+    .hero-aside h3 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+    .hero-aside ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
     }
     .section {
-      padding: 16px 24px 36px;
+      padding: 26px 0 18px;
+    }
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 20px;
     }
     h2 {
-      font-size: 1.8rem;
-      margin-bottom: 10px;
+      margin: 0 0 8px;
+      font-size: 1.95rem;
+      letter-spacing: -0.02em;
     }
-    p.section-lead {
+    .section-lead {
+      margin: 0;
       color: var(--muted);
-      max-width: 780px;
     }
-    ul {
-      padding-left: 20px;
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .card,
+    .proof-card,
+    .step-card {
+      padding: 22px;
+    }
+    .card h3,
+    .proof-card h3,
+    .step-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+    ul.tight {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .proof-grid,
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .number {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(124,178,255,0.16);
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .cta-band {
+      margin: 28px 0 70px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(124,178,255,0.14), rgba(139,240,199,0.08));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .cta-band h2 {
+      margin-bottom: 8px;
     }
     .footer {
-      padding: 28px 24px 60px;
+      padding: 0 0 54px;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+    }
+    @media (max-width: 960px) {
+      .hero-grid,
+      .two-col,
+      .proof-grid,
+      .steps,
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 60px;
+      }
     }
   </style>
 </head>
 <body>
-  <section class="hero wrap">
-    <div class="eyebrow">Examiner-aware AI readiness</div>
-    <h1>AI governance for community banks, built for reality</h1>
-    <p class="subhead">Help your bank adopt AI with the right foundation: policies, controls, context, workflows, and operating discipline that can stand up to real scrutiny.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="#contact">Book a strategy session</a>
-      <a class="btn secondary" href="#checklist">Get the readiness checklist</a>
-    </div>
-    <div class="grid">
-      <div class="card"><strong>Governance first</strong><br />Start with readiness, not random tools.</div>
-      <div class="card"><strong>Context matters</strong><br />Build institution-specific knowledge before scaling AI usage.</div>
-      <div class="card"><strong>Practical adoption</strong><br />Improve internal workflows before customer-facing rollout.</div>
-    </div>
-  </section>
-
-  <section class="section wrap">
-    <h2>Why most AI adoption in banks stalls</h2>
-    <p class="section-lead">Most institutions start with demos and vendor excitement, then discover their governance, policies, workflows, and internal context are not ready. That creates risk, confusion, and examiner friction.</p>
-    <ul>
-      <li>Leadership wants AI progress, but the operating model is unclear</li>
-      <li>Policies and controls are incomplete or outdated</li>
-      <li>Knowledge is fragmented across people, systems, and documents</li>
-      <li>Teams experiment without a defensible governance structure</li>
-    </ul>
-  </section>
-
-  <section class="section wrap">
-    <h2>What readiness looks like</h2>
-    <div class="grid">
-      <div class="card">Current-state assessment of policies, procedures, governance, and workflow maturity</div>
-      <div class="card">Institution-specific context layer for more useful and controllable AI outputs</div>
-      <div class="card">Risk-aware adoption path that prioritizes internal use cases before external rollout</div>
-      <div class="card">Clear documentation that supports regulators, auditors, and executive decision-making</div>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Examiner-aware AI readiness</div>
+        <h1>AI governance for community banks, built for reality</h1>
+        <p class="subhead">Help your bank adopt AI with the right foundation: policies, controls, context, workflows, and operating discipline that can stand up to real scrutiny.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#contact">Book a strategy session</a>
+          <a class="btn secondary" href="#checklist">Get the readiness checklist</a>
+        </div>
+        <div class="hero-points">
+          <div class="point-card"><strong>Governance first</strong>Start with readiness, not random tools.</div>
+          <div class="point-card"><strong>Context matters</strong>Build institution-specific knowledge before scaling AI usage.</div>
+          <div class="point-card"><strong>Practical adoption</strong>Improve internal workflows before customer-facing rollout.</div>
+        </div>
+      </div>
+      <aside class="hero-aside point-card">
+        <h3>What this solves</h3>
+        <ul>
+          <li>AI pressure from leadership without a clear operating model</li>
+          <li>Policies and controls that are incomplete or outdated</li>
+          <li>Fragmented institutional knowledge across people and documents</li>
+          <li>Innovation efforts that risk creating examiner friction</li>
+        </ul>
+      </aside>
     </div>
   </section>
 
-  <section class="section wrap">
-    <h2>What this helps you do</h2>
-    <ul>
-      <li>Establish an AI readiness baseline</li>
-      <li>Organize governance inputs and decision frameworks</li>
-      <li>Reduce hype-driven experimentation</li>
-      <li>Create a clearer path to safer, more useful implementation</li>
-      <li>Support internal operations, credit, service, and knowledge workflows</li>
-    </ul>
-  </section>
-
-  <section class="section wrap" id="checklist">
-    <h2>Simple engagement path</h2>
-    <div class="grid">
-      <div class="card"><strong>1. Assess</strong><br />Review current state, constraints, documentation, and readiness gaps.</div>
-      <div class="card"><strong>2. Structure</strong><br />Define governance, context, and workflow priorities.</div>
-      <div class="card"><strong>3. Implement</strong><br />Roll out practical internal use cases with better control and visibility.</div>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Why most AI adoption in banks stalls</h2>
+        <p class="section-lead">Most institutions start with demos and vendor excitement, then discover their governance, policies, workflows, and internal context are not ready. That creates risk, confusion, and avoidable drag.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>What usually goes wrong</h3>
+          <ul class="tight">
+            <li>Leadership wants visible AI progress, but accountability is unclear</li>
+            <li>Policies and controls lag behind experimentation</li>
+            <li>Operational knowledge is trapped in people, PDFs, and siloed systems</li>
+            <li>Tools arrive before governance, context, and workflow design</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What needs to happen first</h3>
+          <ul class="tight">
+            <li>Assess current-state readiness honestly</li>
+            <li>Define guardrails, responsibilities, and decision rights</li>
+            <li>Build the context layer that makes AI useful and controllable</li>
+            <li>Sequence internal use cases before external-facing rollout</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section wrap" id="contact">
-    <h2>Move from AI interest to AI readiness</h2>
-    <p class="section-lead">If your bank wants to adopt AI without creating unnecessary regulatory or operational pain, start with the foundation that actually matters.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="mailto:hello@example.com">Book a strategy session</a>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What readiness looks like</h2>
+        <p class="section-lead">This is not about generic AI enthusiasm. It is about creating a practical, defensible path from experimentation to useful implementation.</p>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-card">
+          <h3>Current-state assessment</h3>
+          <p>Review policies, procedures, governance structures, workflow maturity, and operational constraints.</p>
+        </div>
+        <div class="proof-card">
+          <h3>Institution-specific context</h3>
+          <p>Build the inputs that let AI operate against how your bank actually thinks, governs, and works.</p>
+        </div>
+        <div class="proof-card">
+          <h3>Risk-aware adoption path</h3>
+          <p>Prioritize internal use cases first, reduce hype-driven experimentation, and create a more defensible posture.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <div class="footer wrap">
-    Draft landing page generated from the skill-stack validation workflow.
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What this helps you do</h2>
+        <p class="section-lead">The goal is not just to have an AI strategy. The goal is to move from ambiguous interest to controlled, useful execution.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <ul class="tight">
+            <li>Establish an AI readiness baseline</li>
+            <li>Organize governance inputs and decision frameworks</li>
+            <li>Reduce hype-driven pilots that do not survive scrutiny</li>
+          </ul>
+        </div>
+        <div class="card">
+          <ul class="tight">
+            <li>Create a clearer path to safer implementation</li>
+            <li>Support internal operations, service, credit, and knowledge workflows</li>
+            <li>Improve decision quality before scaling customer-facing use cases</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="checklist">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Simple engagement path</h2>
+        <p class="section-lead">A lightweight structure to move from assessment to action without pretending the bank is ready before it is.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <div class="number">1</div>
+          <h3>Assess</h3>
+          <p>Review current state, documentation, operating constraints, and readiness gaps.</p>
+        </div>
+        <div class="step-card">
+          <div class="number">2</div>
+          <h3>Structure</h3>
+          <p>Define governance, context, workflow priorities, and a realistic implementation path.</p>
+        </div>
+        <div class="step-card">
+          <div class="number">3</div>
+          <h3>Implement</h3>
+          <p>Roll out practical internal use cases with stronger control, visibility, and institutional fit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Move from AI interest to AI readiness</h2>
+        <p class="section-lead">If your bank wants to adopt AI without creating unnecessary regulatory or operational pain, start with the foundation that actually matters.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:hello@example.com?subject=AI%20Governance%20Strategy%20Session">Book a strategy session</a>
+          <a class="btn secondary" href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap footer">
+    Built from the OpenClaw website stack validation workflow, then refined into a reusable landing-page template.
   </div>
 </body>
 </html>
